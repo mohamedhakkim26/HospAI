@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  rag-service:
+    build: ./conversational-rag-bot
+    ports:
+      - "8000:8000"
+    environment:
+      - GROQ_API_KEY=${GROQ_API_KEY}
+    volumes:
+      - ./conversational-rag-bot:/app
+    restart: unless-stopped
+
+  frontend:
+    build: ./email-dashboard
+    ports:
+      - "3000:3000"
+    depends_on:
+      - rag-service
+    restart: unless-stopped
